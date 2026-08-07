@@ -6,19 +6,26 @@ class CustomArchivalObjectMapper < Arclight::ArchivalObjectMapper
     # Normalize file version URIs prior to mapping
     # This is for when local logic is needed to find the IIIF manifest URL from the file version URI.
     # This isn't needed if the file version URI is already a IIIF manifest URL.
-    # normalize_digital_object_file_uris
+    #normalize_digital_object_file_uris
 
-    # Keep default Archival Object mapping behavior.
+    # Call super to include the default mapping from ArchivalObjectMapper
+    # Alternatively, remove the call to super and implement a complete mapping
     super
+
+    # If this AO has any IIIF manifests associated with it,
+    # the last one processed is available in #manifest.
+    #if manifest
+    #  map_field('alt_thumbnail_ssi', manifest.thumbnail)
+    #end
 
     # Add local post-processing to mapped fields here when needed.
     # Example: add IIIF manifest metadata as dado_* dynamic fields.
     # Uses the manifest already fetched by Arclight::ArchivalObjectMapper.
-    # add_manifest_metadata_dado_fields([
-    #   ['creator', 'ssim'],
-    #   ['date_uploaded', 'ssi'],
-    #   ['description', 'tesim']
-    # ])
+    #add_manifest_metadata_dado_fields([
+    #  ['creator', 'ssim'],
+    #  ['date_uploaded', 'ssi'],
+    #  ['description', 'tesim']
+    #])
 
   end
 
