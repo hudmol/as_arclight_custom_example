@@ -21,3 +21,11 @@ Explanation of the files in this plugin:
   method that includes the desired customizations. If it subclasses one of
   the existing mappers, it can call `super` to perform the default mapping,
   and then apply its customizations - as shown in the example.
+
+* indexer/custom_archival_object_mapper.rb - Archival object mapping template.
+  Includes commented extension points for:
+  - Adding local logic to file version URIs
+  - mapping IIIF manifest metadata into Solr dynamic fields such as
+    `dado_creator_ssim` or `dado_date_digitized_ssm`
+
+Custom fields must use one of the [Solr dynamic suffixes included in the ArcLight index](https://github.com/projectblacklight/arclight/blob/main/solr/conf/schema.xml#L329-L340).
